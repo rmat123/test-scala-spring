@@ -1,10 +1,11 @@
 package com.rmat123.scspr.entity
 
 import scala.beans.BeanProperty
-import javax.persistence.{Column, Entity, GeneratedValue, GenerationType, Id}
+import javax.persistence.{Column, Entity, GeneratedValue, GenerationType, Id, Table}
 
 @Entity
-class Users extends Serializable {
+@Table(name = "users")
+class User extends Serializable {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @BeanProperty

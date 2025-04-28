@@ -1,51 +1,66 @@
 import logo from './logo.svg';
 import './App.css';
 import {useEffect, useState} from "react";
-import bcrypt from "bcryptjs";
-import { Buffer } from "buffer";
-
-const salt = bcrypt.genSaltSync(10)
-const userAndPass = 'root'
-const hashedPassword = bcrypt.hashSync(userAndPass, salt) // hash created previously created upon sign up
+import axios from 'axios';
 
 function App() {
-  
-  const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    const authString = 'root:' + hashedPassword
-    let headers = new Headers();
-    headers.set('Authorization', 'Basic ' + Buffer.from(authString).toString('base64'))
-    
-    fetch("/api/users/2", 
-        {method: "GET", 
-          headers: headers,})
-        .then(res => res.json())
-        .then(data => setMessage("Rest was authorized, got user: " + data.username))
-    
-  }, []);
-  
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <p>
-          {message || "Loading..."}
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [message, setMessage] = useState("Rest not authorized");
+
+    useEffect(() => {
+
+        let su = ". Spring user: "
+
+        fetch("/api/users/me",
+            {method: "GET"})
+            .then(res => res.json())
+            .then(data => {
+                su += data.username
+            })
+
+        fetch("/api/users",
+            {method: "GET"})
+            .then(res => res.json())
+            .then(
+                data => setMessage("Rest authorized, got data: " + data.map(d => d.username).join(", ") + su)
+            )
+        
+
+    }, []);
+
+    const handleLogout = async () => {
+        try {
+            await axios.post('/logout');
+            window.location.reload(); // Force full page reload
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    return (
+        <div className="App">
+            <header className="App-header">
+                <img src={logo} className="App-logo" alt="logo"/>
+                <p>
+                    Edit <code>src/App.js</code> and save to reload.
+                </p>
+                <p>
+                    {message || "Loading..."}
+                </p>
+                <button onClick={handleLogout}>Logout</button>
+                <p>
+                    <a
+                        className="App-link"
+                        href="https://reactjs.org"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Learn React
+                    </a>
+                </p>
+            </header>
+        </div>
+    );
 }
 
 export default App;
