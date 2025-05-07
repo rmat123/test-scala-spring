@@ -5,7 +5,7 @@
     <artifactId>spring-scala</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
-    <name>spring-scala</name>
+    <name>scala-spring</name>
     <description>Developing Scala based Spring applications</description>
     <!--<parent>
         <groupId>org.springframework.boot</groupId>
