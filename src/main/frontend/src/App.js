@@ -5,7 +5,7 @@ import axios from 'axios';
 
 function App() {
 
-    const [message, setMessage] = useState("Rest not authorized");
+    const [message, setMessage] = useState("");
 
     useEffect(() => {
 
@@ -16,13 +16,14 @@ function App() {
             .then(res => res.json())
             .then(data => {
                 su += data.username
+                setMessage("Rest not authorized" + su)
             })
 
         fetch("/api/users",
             {method: "GET"})
             .then(res => res.json())
             .then(
-                data => setMessage("Rest authorized, got data: " + data.map(d => d.username).join(", ") + su)
+                data => setMessage("Rest authorized (got data: " + data.map(d => d.username).join(", ") + ")" + su)
             )
         
 

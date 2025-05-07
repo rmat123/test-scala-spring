@@ -3,6 +3,6 @@ spring:
     url: jdbc:hsqldb:mem:testdb
     driver-class-name: org.hsqldb.jdbcDriver
     username: sa
-    password: sa
+    password:
   hsqldb:
     shutdown: true
