@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      AWS_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_ID: ${{ secrets.AWS_USER_ID }}
       AWS_REGION: ${{ vars.AWS_REGION }}
       ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
       EKS_CLUSTER: ${{ vars.EKS_CLUSTER }}
@@ -53,11 +53,17 @@ jobs:
           echo "ECR_REPOSITORY=${ECR_REPOSITORY}" >> $GITHUB_ENV
           echo "IMAGE_TAG=${IMAGE_TAG}" >> $GITHUB_ENV
           echo "EKS_APP_NAME=${{ vars.EKS_APP_NAME }}" >> $GITHUB_ENV
-          echo "DB_HOST=${{ vars.DB_HOST }}" >> $GITHUB_ENV
-          echo "DB_PORT=${{ vars.DB_PORT }}" >> $GITHUB_ENV
-          echo "DB_NAME=${{ vars.DB_NAME }}" >> $GITHUB_ENV
-          echo "DB_USER=${{ vars.DB_USER }}" >> $GITHUB_ENV
-          echo "DB_PASSWORD=${{ vars.DB_PASSWORD }}" >> $GITHUB_ENV
+
+          HOST64=$(echo -n "${{ vars.DB_HOST }}" | base64)
+          PORT64=$(echo -n "${{ vars.DB_PORT }}" | base64)
+          NAME64=$(echo -n "${{ vars.DB_NAME }}" | base64)
+          USER64=$(echo -n "${{ vars.DB_USER }}" | base64)
+          PASS64=$(echo -n "${{ vars.DB_PASSWORD }}" | base64)
+          echo "DB_HOST=$HOST64" >> $GITHUB_ENV
+          echo "DB_PORT=$PORT64" >> $GITHUB_ENV
+          echo "DB_NAME=$NAME64" >> $GITHUB_ENV
+          echo "DB_USER=$USER64" >> $GITHUB_ENV
+          echo "DB_PASSWORD=$PASS64" >> $GITHUB_ENV
 
       - name: Update K8s Deployment
         run: |
