@@ -12,7 +12,7 @@ jobs:
     env:
       AWS_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_REGION: ${{ vars.AWS_REGION }}
-      ECR_REPOSITORY: {{ vars.ECR_REPOSITORY }}
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
       EKS_CLUSTER: ${{ vars.EKS_CLUSTER }}
       NAMESPACE: ${{ vars.NAMESPACE }}
       IMAGE_TAG: v1-${{ github.run_number }}-${{ github.sha }}
