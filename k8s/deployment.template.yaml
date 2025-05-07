@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${EKS_APP_NAME}-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ${EKS_APP_NAME}
+  template:
+    metadata:
+      labels:
+        app: ${EKS_APP_NAME}
+    spec:
+      containers:
+        - name: ${EKS_APP_NAME}
+          image: ${AWS_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: ${EKS_APP_NAME}-config
