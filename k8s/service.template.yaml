@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${EKS_APP_NAME}-service
+  labels:
+    app: ${EKS_APP_NAME}
+spec:
+  selector:
+    app: ${EKS_APP_NAME}
+  type: LoadBalancer  # Exposes service externally via AWS ELB
+  ports:
+    - protocol: TCP
+      port: 80           # External accessible port
+      targetPort: 8080   # Internal app port (Spring Boot default)
