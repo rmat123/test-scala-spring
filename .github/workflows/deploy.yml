@@ -68,7 +68,9 @@ jobs:
       - name: Update K8s Deployment
         run: |
           aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
-          envsubst < k8s/deployment.template.yaml > k8s/deployment.yaml
-          envsubst < k8s/configmap.template.yaml > k8s/configmap.yaml
-          envsubst < k8s/service.template.yaml > k8s/service.yaml
+          envsubst < k8s/templ/namespace.template.yaml > k8s/namespace.yaml
+          envsubst < k8s/templ/configmap.template.yaml > k8s/configmap.yaml
+          envsubst < k8s/templ/deployment.template.yaml > k8s/deployment.yaml
+          envsubst < k8s/templ/service.template.yaml > k8s/service.yaml
+          
           kubectl apply -n $NAMESPACE -f k8s/
