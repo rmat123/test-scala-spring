@@ -72,6 +72,9 @@ jobs:
 
       - name: Update K8s Deployment
         run: |
+          aws sts assume-role \
+            --role-arn arn:aws:iam::${AWS_ID}:role/EKSAccessRole \
+            --role-session-name GitHubActionsSession
           aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
           envsubst < k8s/deployment.template.yaml > k8s/deployment.yaml
           envsubst < k8s/configmap.template.yaml > k8s/configmap.yaml
