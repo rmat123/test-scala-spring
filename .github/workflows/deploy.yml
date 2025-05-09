@@ -30,6 +30,13 @@ jobs:
       - name: Build App
         run: mvn clean install
 
+      - name: Show built files
+        run: |
+          echo "here is /target: "
+          ls -R target
+          echo "here is /:  "
+          ls -R /
+        
       - name: Login to AWS
         uses: aws-actions/configure-aws-credentials@v3
         with:
