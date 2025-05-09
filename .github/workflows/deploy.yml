@@ -34,8 +34,6 @@ jobs:
         run: |
           echo "here is /target: "
           ls -R target
-          echo "here is /:  "
-          ls -R /
         
       - name: Login to AWS
         uses: aws-actions/configure-aws-credentials@v3
