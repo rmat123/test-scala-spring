@@ -29,11 +29,6 @@ jobs:
 
       - name: Build App
         run: mvn clean install
-
-      - name: Show built files
-        run: |
-          echo "here is /target: "
-          ls -R target
         
       - name: Login to AWS
         uses: aws-actions/configure-aws-credentials@v3
@@ -74,7 +69,8 @@ jobs:
         run: |
           aws sts assume-role \
             --role-arn arn:aws:iam::${AWS_ID}:role/EKSAccessRole \
-            --role-session-name GitHubActionsSession
+            --role-session-name GitHubActionsSession \
+            --profile u_wizz
           aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
           envsubst < k8s/deployment.template.yaml > k8s/deployment.yaml
           envsubst < k8s/configmap.template.yaml > k8s/configmap.yaml
