@@ -59,11 +59,13 @@ jobs:
           NAME64=$(echo -n "${{ vars.DB_NAME }}" | base64)
           USER64=$(echo -n "${{ vars.DB_USER }}" | base64)
           PASS64=$(echo -n "${{ vars.DB_PASSWORD }}" | base64)
+          $PROFILE64=$(echo -n "prod" | base64)
           echo "DB_HOST=$HOST64" >> $GITHUB_ENV
           echo "DB_PORT=$PORT64" >> $GITHUB_ENV
           echo "DB_NAME=$NAME64" >> $GITHUB_ENV
           echo "DB_USER=$USER64" >> $GITHUB_ENV
           echo "DB_PASSWORD=$PASS64" >> $GITHUB_ENV
+          echo "PROFILE=$PROFILE64" >> $GITHUB_ENV
 
       - name: Verify kubectl connectivity
         run: |
@@ -77,7 +79,9 @@ jobs:
           envsubst < k8s/templ/configmap.template.yaml > k8s/configmap.yaml
           envsubst < k8s/templ/deployment.template.yaml > k8s/deployment.yaml
           envsubst < k8s/templ/service.template.yaml > k8s/service.yaml
+          cat k8s/namespace.yaml
+          cat k8s/configmap.yaml          
           cat k8s/deployment.yaml
-          cat k8s/configmap.yaml
+          cat k8s/service.yaml
           
           kubectl apply -n $NAMESPACE -f k8s/
