@@ -58,7 +58,7 @@ jobs:
           PORT64=$(echo -n "${{ vars.DB_PORT }}" | base64)
           NAME64=$(echo -n "${{ vars.DB_NAME }}" | base64)
           USER64=$(echo -n "${{ vars.DB_USER }}" | base64)
-          PASS64=$(echo -n "${{ vars.DB_PASSWORD }}" | base64)
+          PASS64=$(echo -n "${{ vars.DB_PASS }}" | base64)
           PROFILE64=$(echo -n "prod" | base64)
           echo "DB_HOST=$HOST64" >> $GITHUB_ENV
           echo "DB_PORT=$PORT64" >> $GITHUB_ENV
