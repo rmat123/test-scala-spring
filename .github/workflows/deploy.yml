@@ -28,7 +28,7 @@ jobs:
           java-version: '17'
 
       - name: Build App
-        run: mvn clean install
+        run: mvn clean install spring-boot:repackage
         
       - name: Login to AWS
         uses: aws-actions/configure-aws-credentials@v3
