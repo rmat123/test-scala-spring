@@ -63,9 +63,11 @@ jobs:
           echo "DB_PASS=${{ vars.DB_PASS }}" >> $GITHUB_ENV
           echo "PROFILE=${{ vars.SPRING_PROFILE }}" >> $GITHUB_ENV
 
+
+      - name: Verify kubectl connectivity
+        run: |
           echo "Excluded: Verify kubectl connectivity"
-#      - name: Verify kubectl connectivity
-#        run: |
+          echo "Excluded: Kubectl apply"
 #          aws eks update-kubeconfig --region $AWS_REGION --name $EKS_CLUSTER
 #          kubectl config current-context
 #          kubectl get nodes --no-headers
@@ -82,6 +84,5 @@ jobs:
           cat k8s/deployment.yaml
           cat k8s/service.yaml
 
-          echo "Excluded: Kubectl apply"
 #          kubectl apply -f k8s/templ/namespace.yaml
 #          kubectl apply -n $NAMESPACE -f k8s/

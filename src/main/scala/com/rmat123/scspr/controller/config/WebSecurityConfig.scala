@@ -17,7 +17,7 @@ import javax.sql.DataSource
 class WebSecurityConfig(@Autowired val dataSource: DataSource) extends WebSecurityConfigurerAdapter {
   override def configure(http: HttpSecurity) = {
     http.csrf.disable
-    http.authorizeRequests.antMatchers("/login", "/login/**", "/logout/**", "/api/**", "/users/**", "/console", "/console/**", "/console/", "/swagger-ui.html", "/**/*.css", "/**/*.js", "/**/*.png", "/configuration/**", "/swagger-resources", "/v2/**").permitAll
+    http.authorizeRequests.antMatchers("/login", "/login/**", "/logout/**", "/api/**", "/users/**", "/swagger-ui.html", "/**/*.css", "/**/*.js", "/**/*.png", "/configuration/**", "/swagger-resources", "/v2/**").permitAll
     http.authorizeRequests.anyRequest.authenticated
     http.formLogin
     http.logout.logoutUrl("/logout").invalidateHttpSession(true).deleteCookies("JSESSIONID").permitAll
