@@ -77,13 +77,10 @@ jobs:
           
       - name: Update K8s Deployment
         run: |
-          envsubst < k8s/templ/namespace.template.yaml > k8s/namespace.yaml
+          envsubst < k8s/templ/namespace.template.yaml > k8s/templ/namespace.yaml
           envsubst < k8s/templ/configmap.template.yaml > k8s/configmap.yaml
           envsubst < k8s/templ/deployment.template.yaml > k8s/deployment.yaml
           envsubst < k8s/templ/service.template.yaml > k8s/service.yaml
-          cat k8s/namespace.yaml
-          cat k8s/configmap.yaml          
-          cat k8s/deployment.yaml
-          cat k8s/service.yaml
           
+          kubectl apply -f k8s/templ/namespace.yaml
           kubectl apply -n $NAMESPACE -f k8s/

@@ -20,3 +20,5 @@ spec:
           envFrom:
             - configMapRef:
                 name: ${EKS_APP_NAME}-config
+      imagePullSecrets:
+        - name: ${EKS_APP_NAME}-ecr-secret
