@@ -48,6 +48,16 @@ function App() {
                 <p>
                     {message || "Loading..."}
                 </p>
+                <p>
+                    <a
+                        className="App-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href="/swagger-ui.html"
+                    >
+                        Swagger
+                    </a>
+                </p>
                 <button onClick={handleLogout}>Logout</button>
                 <p>
                     <a
